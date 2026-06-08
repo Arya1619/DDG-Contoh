@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang Belanja - ERGO.CO</title>
+    <link rel="stylesheet" href="../src/output.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+      }
+      header {
+        background: white;
+        padding: 20px 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h1 {
+        margin: 20px 0;
+        font-size: 28px;
+      }
+      .content-wrapper {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .item {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .item-info {
+        flex: 1;
+      }
+      .item-name {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      .item-price {
+        color: #666;
+      }
+      .quantity-control {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .quantity-control button {
+        padding: 5px 10px;
+        background: #f0f0f0;
+        border: 1px solid #ddd;
+        cursor: pointer;
+      }
+      .quantity-control button:hover {
+        background: #e0e0e0;
+      }
+      .delete-btn {
+        background: #ff4444;
+        color: white;
+        padding: 5px 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .delete-btn:hover {
+        background: #cc0000;
+      }
+      .summary {
+        background: white;
+        padding: 20px;
+        border: 1px solid #ddd;
+        position: sticky;
+        top: 100px;
+        border-radius: 8px;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+        font-size: 16px;
+      }
+      .total {
+        font-size: 20px;
+        font-weight: bold;
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+      .checkout-btn {
+        width: 100%;
+        padding: 15px;
+        background: #333;
+        color: white;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 4px;
+      }
+      .checkout-btn:hover {
+        background: #555;
+      }
+      .empty {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+      }
+      .empty a {
+        color: #333;
+        text-decoration: underline;
+      }
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #999;
+        border-top: 1px solid #ddd;
+        margin-top: 40px;
+        font-size: 12px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      nav .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      nav a {
+        text-decoration: none;
+        color: #333;
+      }
+      @media (max-width: 768px) {
+        .content-wrapper {
+          grid-template-columns: 1fr;
+        }
+        .summary {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo"><a href="index.html">ERGO.CO</a></div>
+          <a href="index.html">← Belanja Lagi</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <h1>Keranjang Belanja</h1>
+
+      <div class="content-wrapper">
+        <div>
+          <div id="cartList"></div>
+          <div id="emptyView" class="empty" style="display: none">
+            <p>Keranjang kosong</p>
+            <p><a href="index.html">Belanja sekarang</a></p>
+          </div>
+        </div>
+
+        <div id="summaryView" style="display: none">
+          <div class="summary">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Pajak (10%):</span>
+              <span id="tax">Rp 0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span id="grandTotal">Rp 0</span>
+            </div>
+            <button id="btnCheckout" class="checkout-btn">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Ergo Official Store.</footer>
+
+    <script src="../script/keranjang.js"></script>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - ERGO.CO</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    <style>
+      body { font-family: "Montserrat", sans-serif; }
+      .input-field {
+        width: 100%; border: 1px solid #d1d5db; padding: 12px 16px;
+        font-size: 14px; outline: none; transition: border-color 0.2s;
+        font-family: "Montserrat", sans-serif;
+      }
+      .input-field:focus { border-color: #000; }
+      .error-msg { color: #dc2626; font-size: 12px; margin-top: 6px; display: none; }
+      .tab-btn { flex: 1; padding: 12px; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.05em; cursor: pointer; border: none; background: #f3f4f6;
+        transition: all 0.2s; font-family: "Montserrat", sans-serif; }
+      .tab-btn.active { background: #000; color: #fff; }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex items-center justify-center px-4">
+
+    <div class="w-full max-w-md">
+      <div class="text-center mb-8">
+        <a href="index.html" class="text-3xl font-bold tracking-widest">ERGO.CO</a>
+        <p class="text-gray-400 text-xs mt-2 tracking-wider uppercase">Member Area</p>
+      </div>
+
+      <div class="bg-white shadow-sm border border-gray-100">
+        <div class="flex">
+          <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">MASUK</button>
+          <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">DAFTAR</button>
+        </div>
+
+        <!-- Form Login -->
+        <div id="formLogin" class="p-8">
+          <h2 class="text-lg font-bold mb-2">Selamat Datang Kembali</h2>
+          <!-- Info akun default -->
+          <div class="bg-gray-50 border border-gray-200 rounded p-3 mb-6 text-xs text-gray-500">
+            <p class="font-semibold text-gray-700 mb-1">Akun tersedia:</p>
+            <p>📧 admin@ergo.co &nbsp;🔑 ergo123</p>
+            <p>📧 demo@ergo.co &nbsp;🔑 demo123</p>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Email</label>
+            <input type="email" id="loginEmail" class="input-field" placeholder="email@kamu.com" />
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Password</label>
+            <input type="password" id="loginPassword" class="input-field" placeholder="••••••••" />
+          </div>
+          <div id="loginError" class="error-msg mb-4">Email atau password salah.</div>
+          <button onclick="doLogin()" class="w-full bg-black text-white py-3 text-sm font-semibold tracking-wider hover:bg-gray-800 transition mt-2">
+            MASUK
+          </button>
+          <p class="text-center text-xs text-gray-400 mt-6">
+            Belum punya akun? <span class="text-black font-semibold cursor-pointer underline" onclick="switchTab('register')">Daftar sekarang</span>
+          </p>
+        </div>
+
+        <!-- Form Register -->
+        <div id="formRegister" class="p-8" style="display:none">
+          <h2 class="text-lg font-bold mb-6">Buat Akun Baru</h2>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Nama Lengkap</label>
+            <input type="text" id="regName" class="input-field" placeholder="Nama kamu" />
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Email</label>
+            <input type="email" id="regEmail" class="input-field" placeholder="email@kamu.com" />
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Password</label>
+            <input type="password" id="regPassword" class="input-field" placeholder="Min. 6 karakter" />
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold mb-2 tracking-wider uppercase">Konfirmasi Password</label>
+            <input type="password" id="regConfirm" class="input-field" placeholder="Ulangi password" />
+          </div>
+          <div id="regError" class="error-msg mb-4"></div>
+          <div id="regSuccess" class="text-green-600 text-xs mt-2 mb-4" style="display:none">
+            Akun berhasil dibuat! Silakan login.
+          </div>
+          <button onclick="doRegister()" class="w-full bg-black text-white py-3 text-sm font-semibold tracking-wider hover:bg-gray-800 transition mt-2">
+            DAFTAR
+          </button>
+          <p class="text-center text-xs text-gray-400 mt-6">
+            Sudah punya akun? <span class="text-black font-semibold cursor-pointer underline" onclick="switchTab('login')">Masuk</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-gray-400 mt-6">
+        <a href="index.html" class="underline">← Kembali ke Katalog</a>
+      </p>
+    </div>
+
+    <script>
+      // Redirect kalau sudah login
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        window.location.href = "index.html";
+      }
+
+      // Akun default
+      const DEFAULT_USERS = [
+        { name: "Admin", email: "admin@ergo.co", password: "ergo123" },
+        { name: "Demo User", email: "demo@ergo.co", password: "demo123" }
+      ];
+
+      function getUsers() {
+        const stored = JSON.parse(localStorage.getItem("ergo_users") || "[]");
+        const allEmails = stored.map(u => u.email);
+        const merged = [...stored];
+        DEFAULT_USERS.forEach(u => {
+          if (!allEmails.includes(u.email)) merged.push(u);
+        });
+        return merged;
+      }
+
+      function saveUsers(users) {
+        const toSave = users.filter(u => !DEFAULT_USERS.find(d => d.email === u.email));
+        localStorage.setItem("ergo_users", JSON.stringify(toSave));
+      }
+
+      function switchTab(tab) {
+        const isLogin = tab === "login";
+        document.getElementById("tabLogin").classList.toggle("active", isLogin);
+        document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+        document.getElementById("formLogin").style.display = isLogin ? "block" : "none";
+        document.getElementById("formRegister").style.display = isLogin ? "none" : "block";
+        document.getElementById("loginError").style.display = "none";
+        document.getElementById("regError").style.display = "none";
+        document.getElementById("regSuccess").style.display = "none";
+      }
+
+      function doLogin() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const errorEl = document.getElementById("loginError");
+
+        if (!email || !password) {
+          errorEl.textContent = "Email dan password wajib diisi.";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        const user = getUsers().find(u => u.email === email && u.password === password);
+        if (!user) {
+          errorEl.textContent = "Email atau password salah.";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        errorEl.style.display = "none";
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("loggedInUser", user.name);
+        localStorage.setItem("loggedInEmail", user.email);
+        window.location.href = "index.html";
+      }
+
+      function doRegister() {
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const confirm = document.getElementById("regConfirm").value;
+        const errorEl = document.getElementById("regError");
+        const successEl = document.getElementById("regSuccess");
+
+        errorEl.style.display = "none";
+        successEl.style.display = "none";
+
+        if (!name || !email || !password || !confirm) {
+          errorEl.textContent = "Semua kolom wajib diisi.";
+          errorEl.style.display = "block"; return;
+        }
+        if (password.length < 6) {
+          errorEl.textContent = "Password minimal 6 karakter.";
+          errorEl.style.display = "block"; return;
+        }
+        if (password !== confirm) {
+          errorEl.textContent = "Password tidak cocok.";
+          errorEl.style.display = "block"; return;
+        }
+
+        const users = getUsers();
+        if (users.find(u => u.email === email)) {
+          errorEl.textContent = "Email sudah terdaftar.";
+          errorEl.style.display = "block"; return;
+        }
+
+        const newUsers = [...users, { name, email, password }];
+        saveUsers(newUsers);
+        successEl.style.display = "block";
+        document.getElementById("regName").value = "";
+        document.getElementById("regEmail").value = "";
+        document.getElementById("regPassword").value = "";
+        document.getElementById("regConfirm").value = "";
+        setTimeout(() => switchTab("login"), 1500);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const loginVisible = document.getElementById("formLogin").style.display !== "none";
+        if (loginVisible) doLogin(); else doRegister();
+      });
+    </script>
+  </body>
+</html>

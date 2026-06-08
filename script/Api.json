@@ -1,0 +1,179 @@
+[
+    {
+    "id": 1,
+    "name": "RUCAS Tailor Two Tone Rib Polo Shirt - White",
+    "description": "",
+    "price": "399.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_POLO_-_BROKEN_WHITE_copy_1780816041755_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 42,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 2,
+    "name": "RUCAS Tailor Two Tone Rib Polo Shirt - Brown",
+    "description": "",
+    "price": "399.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_POLO_-_BROWN_1_copy_1780816088192_resized2048-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 52,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 3,
+    "name": "RUCAS Tailor Two Tone Rib Polo Shirt - Black",
+    "description": "",
+    "price": "399.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_POLO_2_copy_2_1777733709794_resized2048-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 36,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 4,
+    "name": "RUCAS Tailor Two Tone Rib Polo Shirt - Navy",
+    "description": "",
+    "price": "379.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_TEE_BLACK_copy_1771725953721_resized512-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 68,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 5,
+    "name": "RUCAS Tailor Two Tone Rib Polo Shirt - Grey",
+    "description": "",
+    "price": "379.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_POLO_2_copy_1770621070565_resized512-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 45,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 6,
+    "name": "RUCAS TAILOR Gradation Navy Blue Polo Shirt",
+    "description": "",
+    "price": "379.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_POLO_1_copy_1770621135159_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 42,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 7,
+    "name": "RUCAS X PERSIJA Exclusive Tiger Tee",
+    "description": "",
+    "price": "499.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_copy_1_1779182394027_resized1024-jpg.webp",
+    "category": "",
+    "rating": "5.0",
+    "stock": 10,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 8,
+    "name": "RUCAS “YEAR OF HORSE” T-SHIRT",
+    "description": "",
+    "price": "445.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/12539/product/MOCKUP_FLATLAY_BACK_copy_1_1771389773852_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 25,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 9,
+    "name": "MESH JERSEY - BLACK",
+    "description": "",
+    "price": "549.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/9549/product/5_1777441976055_resized1024-jpg.webp",
+    "category": "",
+    "rating": "5.0",
+    "stock": 5,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 10,
+    "name": "MESH JERSEY - MAROON",
+    "description": "",
+    "price": "549.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/9549/product/1_1777441923196_resized1024-jpg.webp",
+    "category": "",
+    "rating": "5.0",
+    "stock": 3,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 11,
+    "name": "TI-SYATS ENGLAND",
+    "description": "",
+    "price": "349.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/9549/product/1_1777442717329_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 7,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 12,
+    "name": "TI-SYATS BLUE WAVE",
+    "description": "",
+    "price": "349.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/9549/product/1_1777442860675_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 4,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 13,
+    "name": "Tshirt Chambredelavain - Raw Script",
+    "description": "",
+    "price": "250.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/3899/product/TSHIRT_CYAN_PINK_01_1779678866684_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 6,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 14,
+    "name": "Tshirt Chambredelavain - Nova White",
+    "description": "",
+    "price": "250.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/3899/product/TSHHIRT_WITHIN_YOU_WT_01_1779680704592_resized512-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 28,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 15,
+    "name": "Tshirt Chambredelavain - Cooked Black",
+    "description": "",
+    "price": "250.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/3899/product/TSHIRT_REDRIBBON_BK_01_1779679593646_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 13,
+    "created_at": "2026-05-14 13:25:27.326842"
+  },
+  {
+    "id": 16,
+    "name": "Tshirt Chambredelavain - Cube Black",
+    "description": "",
+    "price": "250.000",
+    "image": "https://d2kchovjbwl1tk.cloudfront.net/vendor/3899/product/TSHIRT_GREENRED_BK_01_1779677737486_resized1024-jpg.webp",
+    "category": "",
+    "rating": "4.9",
+    "stock": 10,
+    "created_at": "2026-05-14 13:25:27.326842"
+  }
+]
+
